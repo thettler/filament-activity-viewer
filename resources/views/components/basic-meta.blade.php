@@ -13,7 +13,7 @@
     <div class="bg-gray-700 w-px"></div>
 
     @php
-        $browser = $userAgent->platform().' '.$userAgent->browser().' '.$userAgent->browserVersion();
+        $browser = $userAgent ? ($userAgent->platform().' '.$userAgent->browser().' '.$userAgent->browserVersion()): 'Unknown';
     @endphp
     <x-filament::badge icon="heroicon-o-computer-desktop" :tooltip="'Browser: '. $browser" color="gray">
         <span x-show="expand">{{$browser}}</span>
