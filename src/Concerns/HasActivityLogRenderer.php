@@ -156,7 +156,7 @@ trait HasActivityLogRenderer
         }
 
         $parser = new UserAgentParser;
-        $userAgent = $parser->parse($meta['user_agent']);
+        $userAgent = $meta['user_agent'] ? $parser->parse($meta['user_agent']): null;
         $ip = $meta['ip'] ?? null;
         $origin = $meta['origin'] ?? null;
 

@@ -13,7 +13,9 @@ class FilamentActivityViewerPlugin implements Plugin
 {
     protected string | UnitEnum | null $navigationGroup = null;
 
-    protected bool $showAllAcivitys = true;
+    protected bool $showAllActivities = true;
+
+    protected null|\Closure $canAccess = null;
 
     public static function make(): static
     {
@@ -35,9 +37,9 @@ class FilamentActivityViewerPlugin implements Plugin
         return $this;
     }
 
-    public function showshowAllAcivitys(bool $showAllAcivitys = true): static
+    public function showAllActivities(bool $showAllActivities = true): static
     {
-        $this->showAllAcivitys = $showAllAcivitys;
+        $this->showAllActivities = $showAllActivities;
 
         return $this;
     }
@@ -47,9 +49,16 @@ class FilamentActivityViewerPlugin implements Plugin
         return $this->navigationGroup;
     }
 
-    public function getShowAllAcivitys(): bool
+    public function canAccess(\Closure $canAccess): static
     {
-        return $this->showAllAcivitys;
+        $this->canAccess = $canAccess;
+        return $this;
+
+    }
+
+    public function getShowAllActivities(): bool
+    {
+        return $this->showAllActivities;
     }
 
     public function getId(): string
@@ -59,7 +68,7 @@ class FilamentActivityViewerPlugin implements Plugin
 
     public function register(Panel $panel): void
     {
-        if ($this->getShowAllAcivitys()) {
+        if ($this->getShowAllActivities()) {
             $panel
                 ->pages([
                     ListAllActivities::class,
@@ -70,5 +79,10 @@ class FilamentActivityViewerPlugin implements Plugin
     public function boot(Panel $panel): void
     {
         //
+    }
+
+    public function getCanAccess(): ?\Closure
+    {
+        return $this->canAccess;
     }
 }

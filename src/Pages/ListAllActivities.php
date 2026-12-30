@@ -17,11 +17,11 @@ class ListAllActivities extends Page
 
     protected string $view = 'filament-activity-viewer::pages.list-all-activities';
 
-    protected static string | BackedEnum | null $navigationIcon = Heroicon::Square3Stack3d;
+    protected static string|BackedEnum|null $navigationIcon = Heroicon::Square3Stack3d;
 
     protected static ?string $navigationLabel = 'All Activities';
 
-    public static function getNavigationGroup(): string | UnitEnum | null
+    public static function getNavigationGroup(): string|UnitEnum|null
     {
         return filament('filament-activity-viewer')->getNavigationGroup();
     }
@@ -29,6 +29,12 @@ class ListAllActivities extends Page
     public function getBreadcrumb(): string
     {
         return static::$breadcrumb ?? __('filament-activity-viewer::activities.breadcrumb');
+    }
+
+    public static function canAccess(): bool
+    {
+        $canAccess = filament('filament-activity-viewer')->getCanAccess();
+        return $canAccess ? $canAccess() : true;
     }
 
     public function getTitle(): string
@@ -53,9 +59,9 @@ class ListAllActivities extends Page
                 }
 
                 if (class_exists($activity->event) && is_subclass_of(
-                    $activity->event,
-                    \Thettler\FilamentActivityViewer\Concerns\Activity::class
-                )) {
+                        $activity->event,
+                        \Thettler\FilamentActivityViewer\Concerns\Activity::class
+                    )) {
                     return ['activity' => $activity, 'component' => $activity->event];
                 }
 
