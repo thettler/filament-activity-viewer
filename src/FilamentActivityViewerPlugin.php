@@ -15,7 +15,7 @@ class FilamentActivityViewerPlugin implements Plugin
 
     protected bool $showAllActivities = true;
 
-    protected null|\Closure $canAccess = null;
+    protected ?\Closure $canAccess = null;
 
     public static function make(): static
     {
@@ -52,6 +52,7 @@ class FilamentActivityViewerPlugin implements Plugin
     public function canAccess(\Closure $canAccess): static
     {
         $this->canAccess = $canAccess;
+
         return $this;
 
     }
