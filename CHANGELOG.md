@@ -2,6 +2,10 @@
 
 All notable changes to `filament-activity-viewer` will be documented in this file.
 
+## v0.0.5 - 2026-12-30
+
+**Full Changelog**: https://github.com/thettler/filament-activity-viewer/compare/v0.0.3...v0.0.5
+
 ## v0.0.4 - 2026-12-30
 
 **Full Changelog**: https://github.com/thettler/filament-activity-viewer/compare/v0.0.3...v0.0.4
